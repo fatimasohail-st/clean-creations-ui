@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clean Creations Clone</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Helvetica', Arial, sans-serif; }
+
+        /* 1. Main Navigation (TOPMOST) */
+        header {
+            background: #fff;
+            padding: 10px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .logo img { height: 60px; border-radius: 50%; } /* Circle logo like yours */
+        
+        nav ul { list-style: none; display: flex; gap: 20px; align-items: center; }
+        nav ul li a { text-decoration: none; color: #444; font-size: 14px; font-weight: 500; }
+        
+        .cart-box {
+            background: #222;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        /* 2. Secondary Info Bar (BELOW NAV) */
+        .info-bar {
+            background-color: #fff;
+            padding: 12px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #666;
+            border-bottom: 1px solid #eee;
+        }
+        .contact-links a { text-decoration: none; color: #666; margin-right: 25px; }
+        .contact-links i { color: #8bc34a; margin-right: 6px; }
+        .timer-info { color: #333; }
+
+        /* 3. Hero Section */
+        .hero {
+            position: relative;
+            height: 85vh;
+            /* Yahan aap apni pasand ki food image link dal sakte hain */
+            background: url('https://images.unsplash.com/photo-1543353071-087092ec393a?q=80&w=2000&auto=format&fit=crop') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Hero Text Content Wrapper */
+        .content-box {
+            background: rgba(255, 255, 255, 0.92);
+            padding: 60px 40px;
+            max-width: 750px;
+            text-align: center;
+            border-radius: 4px;
+            position: relative;
+        }
+        
+        /* Cutoff Timer inside Hero (Upper Right) */
+        .cutoff-label {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #fff;
+            padding: 6px 12px;
+            border: 1px solid #ddd;
+            font-size: 13px;
+            border-radius: 4px;
+        }
+
+        .content-box h1 { 
+            font-size: 55px; 
+            color: #333; 
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+        .content-box p { 
+            font-size: 17px; 
+            color: #555; 
+            margin-bottom: 35px;
+            line-height: 1.5;
+        }
+        
+        .cta-button {
+            background-color: #a3d133; /* Exact Leafy Green */
+            color: white;
+            padding: 16px 45px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 15px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+        .cta-button:hover { background-color: #8bb32a; }
+
+        /* How It Works Section Styling */
+.how-it-works {
+    padding: 80px 10px;
+    background-color: #fff;
+    text-align: center;
+}
+
+.how-it-works h2 {
+    font-size: 45px;
+    color: #334155; /* Blue-grayish shade from image */
+    margin-bottom: 60px;
+    font-weight: 500;
+}
+
+.steps-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+
+.step-card {
+    flex: 1;
+    min-width: 250px;
+    max-width: 280px;
+    padding: 20px;
+}
+
+.step-icon {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.step-icon img {
+    width: 100%;
+    height: auto;
+    /* Isse icons ka color image jaisa green ho jayega */
+    filter: invert(74%) sepia(35%) saturate(740%) hue-rotate(42deg) brightness(95%) contrast(88%);
+}
+
+.step-card h3 {
+    font-size: 18px;
+    color: #333;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.step-card p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Floating Scroll Top Button (Jo corner mein blue hai) */
+.scroll-top {
+    position: fixed;
+    bottom: 30px;
+    left: 20px;
+    background-color: #3b5998;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 20px;
+}
+
+/* Online Menu Styling */
+.online-menu-section {
+    padding: 60px 8%;
+    background-color: #f9f9f9;
+    text-align: center;
+}
+
+.online-menu-section h2 {
+    font-size: 40px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.online-menu-section p.subtitle {
+    color: #666;
+    font-size: 15px;
+    margin-bottom: 40px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.meal-card {
+    background: #fff;
+    display: flex;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    position: relative;
+    text-align: left;
+    height: 180px; /* Exact height like image */
+}
+
+.meal-img {
+    width: 40%;
+    position: relative;
+}
+
+.meal-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Premium Red Tag on Image */
+.premium-tag {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: #cc0000;
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 20px 5px;
+    writing-mode: vertical-rl;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.meal-info {
+    width: 60%;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.meal-info h4 {
+    font-size: 14px;
+    color: #2c3e50;
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+
+.meal-info p {
+    font-size: 12px;
+    color: #777;
+    line-height: 1.4;
+}
+
+.calories {
+    font-size: 11px;
+    font-weight: bold;
+    color: #444;
+    text-align: right;
+    margin-top: auto;
+}
+
+/* Button Container for spacing */
+.view-menu-container {
+    margin-top: 40px;
+    padding-bottom: 20px;
+}
+
+/* Green Button Style like in image_5.jpg */
+.view-all-btn {
+    background-color: #a8cf45; /* Clean Creations Green */
+    color: white;
+    padding: 12px 35px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 4px;
+    display: inline-block;
+    transition: background-color 0.3s ease;
+}
+
+.view-all-btn:hover {
+    background-color: #8bb32a;
+}
+
+/* Plans Section Styling */
+.plans-section {
+    padding: 80px 5%;
+    background-color: #fcfcfc;
+    text-align: center;
+}
+
+.plans-section h2 {
+    font-size: 42px;
+    color: #333;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.plans-section .subtitle {
+    color: #777;
+    font-size: 14px;
+    max-width: 700px;
+    margin: 0 auto 50px;
+    line-height: 1.6;
+}
+
+.plans-grid {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.plan-card {
+    background: linear-gradient(to bottom, #fdfdfd, #f4f4f4); /* Light gradient like image */
+    border: 1px solid #eee;
+    padding: 40px 20px;
+    flex: 1;
+    min-width: 200px;
+    max-width: 240px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 4px;
+    transition: transform 0.3s ease;
+}
+
+.plan-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.plan-name {
+    font-size: 16px;
+    color: #444;
+    margin-bottom: 10px;
+}
+
+.as-low-as {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 5px;
+}
+
+.price {
+    font-size: 18px;
+    color: #333;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+/* Specific Choose Button for Plans */
+.choose-btn {
+    background-color: #a8cf45;
+    color: white;
+    text-decoration: none;
+    padding: 10px 0;
+    width: 100%;
+    font-weight: bold;
+    font-size: 13px;
+    text-transform: uppercase;
+    border-radius: 2px;
+    text-align: center;
+}
+
+/* Testimonials Section Styling */
+.testimonials-section {
+    padding: 100px 5%;
+    background-color: #f0f2f5; /* Light bluish-gray background like image */
+    text-align: center;
+    position: relative;
+}
+
+.testimonials-section h2 {
+    font-size: 36px;
+    color: #334155;
+    margin-bottom: 30px;
+    font-weight: 500;
+}
+
+.testimonial-container {
+    max-width: 850px;
+    margin: 0 auto;
+    position: relative;
+    padding: 0 60px;
+}
+
+.testimonial-text {
+    font-size: 18px;
+    color: #555;
+    line-height: 1.8;
+    font-style: italic; /* Important: Italic like the image */
+    margin-bottom: 25px;
+}
+
+.testimonial-author {
+    font-size: 16px;
+    color: #333;
+    font-weight: bold;
+}
+
+/* Side Arrows */
+.nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 30px;
+    color: #a8cf45; /* Clean Creations Green */
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.arrow-left { left: 0; }
+.arrow-right { right: 0; }
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .testimonial-text { font-size: 15px; }
+    .nav-arrow { display: none; } /* Mobile par arrows hide kar sakte hain */
+}
+
+/* Mission Section Styling */
+.mission-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 8%;
+    background-color: #fff;
+    gap: 50px;
+    flex-wrap: wrap; /* Mobile friendly */
+}
+
+.mission-text-content {
+    flex: 1;
+    min-width: 300px;
+    max-width: 600px;
+}
+
+.mission-text-content h2 {
+    font-size: 42px;
+    color: #333;
+    line-height: 1.2;
+    margin-bottom: 25px;
+    font-weight: 500;
+}
+
+.mission-text-content p {
+    font-size: 16px;
+    color: #666;
+    line-height: 1.7;
+    margin-bottom: 35px;
+}
+
+/* Learn More Button */
+.learn-more-btn {
+    background-color: #a8cf45;
+    color: white;
+    padding: 14px 40px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    text-transform: uppercase;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+/* Mission Image Styling */
+.mission-image-container {
+    flex: 1;
+    min-width: 300px;
+    text-align: center;
+}
+
+.mission-image-container img {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    border-radius: 5px;
+}
+
+/* Responsive adjustment for small screens */
+@media (max-width: 768px) {
+    .mission-section { text-align: center; }
+    .mission-text-content h2 { font-size: 32px; }
+}
+
+/* Signup Promo Section Styling */
+
+/* Signup Promo Section Styling */
+.promo-section {
+    padding: 100px 8%; /* Padding thodi badhayi hai */
+    background-color: #f9f9f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.promo-container {
+    display: flex;
+    max-width: 1100px;
+    width: 100%;
+    align-items: center; /* Content ko center karne ke liye */
+    background-color: transparent; /* Container ko transparent rakha hai */
+    box-shadow: none; 
+    overflow: visible; /* Taaki box bahar nikal sake */
+}
+
+.promo-image {
+    flex: 1.5; /* Image ko thoda bada space diya */
+    z-index: 1;
+}
+
+.promo-image img {
+    width: 110%;
+    height: 500px;
+    border-radius: 4px;
+    display: block;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.promo-content {
+    flex: 1;
+    background-color: #fff; /* Sirf content box white hoga */
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+    
+    /* YEH HAI MAIN CHANGE: Negative margin box ko image ke upar layega */
+    margin-left: -100px; 
+    z-index: 2; /* Taaki box hamesha image ke upar rahe */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border-radius: 4px;
+}
+
+.promo-content h2 {
+    font-size: 42px; 
+    color: #334155;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.promo-content p {
+    font-size: 15px;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.signup-btn {
+    background-color: #a8cf45;
+    color: white;
+    padding: 14px 30px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+    text-transform: uppercase;
+    border-radius: 4px;
+    display: inline-block;
+    align-self: flex-start;
+}
+
+/* Mobile par overlap khatam karke normal karne ke liye */
+@media (max-width: 900px) {
+    .promo-container { 
+        flex-direction: column; 
+    }
+    .promo-content { 
+        margin-left: 0; 
+        margin-top: -50px; /* Mobile par thoda upar overlap karega */
+        padding: 40px 30px;
+        width: 90%;
+    }
+}
+
+/* Footer Section Styling */
+.footer-section {
+    background-color: #1e293b; /* Dark navy blue from image */
+    color: #ffffff;
+    padding: 80px 8% 40px;
+    font-family: sans-serif;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.footer-col {
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer-col h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.footer-col p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 5px;
+    color: #cbd5e1;
+}
+
+/* Newsletter & Invite Buttons */
+.footer-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.footer-btn {
+    background-color: #ffffff;
+    color: #1e293b;
+    padding: 10px 15px;
+    text-decoration: none;
+    font-size: 12px;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+/* Footer Links Column */
+.footer-col h3 {
+    font-size: 16px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links li a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.footer-links li a:hover {
+    color: #ffffff;
+}
+
+/* Social Icons */
+.social-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.social-icons a {
+    color: #1e293b;
+    background: #ffffff;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+/* Copyright Bar */
+.copyright-bar {
+    margin-top: 60px;
+    border-top: 1px solid #334155;
+    padding-top: 20px;
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="https://img.icons8.com/color/96/000000/broccoli.png" alt="Logo">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">Shop</a></li>
+                <li><a href="#">Online Menu</a></li>
+                <li><a href="#">Select Meals</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Login</a></li>
+                <li><a href="#">Sign up</a></li>
+            </ul>
+        </nav>
+        <a href="#" class="cart-box">
+            <i class="fas fa-shopping-bag"></i> $0.00
+        </a>
+    </header>
+
+    <div class="info-bar">
+        <div class="contact-links">
+            <a href="tel:5043095427"><i class="fas fa-phone"></i> 504-309-5427</a>
+            <a href="mailto:customerservice@cleancreations.com"><i class="fas fa-envelope"></i> customerservice@cleancreations.com</a>
+            <a href="#"><i class="fab fa-google"></i> Review on Google</a>
+        </div>
+        <div class="timer-info">
+            <i class="far fa-clock"></i> 3 day, 05 h 48 m 18 s
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="content-box">
+            <div class="cutoff-label">
+                Timer to Cutoff <strong>3 day, 05 h 47 m 55 s</strong>
+            </div>
+            
+            <h1>Get Started With a Healthier You</h1>
+            <p>We make eating healthy convenient and delicious so you can have more time to do the things you love.</p>
+            <a href="#" class="cta-button">Get Started</a>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+    <h2>How It Works</h2>
+
+    <div class="steps-container">
+        <div class="step-card">
+            <div class="step-icon">
+                <img src="https://cdn-icons-png.flaticon.com/512/3256/3256150.png" alt="Order">
+            </div>
+            <h3>PLACE ORDER</h3>
+            <p>Select from our wide variety of signature dishes, custom, or specialty meal options. Pick up in Baton Rouge or choose between in-store pickup or delivery in the New Orleans Metro Area.</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-icon">
+                <img src="https://cdn-icons-png.flaticon.com/512/3028/3028476.png" alt="Cook">
+            </div>
+            <h3>COOK</h3>
+            <p>Our staff will carefully prepare, cook, and package all of your meals and have them fresh and ready to go!</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-icon">
+                <img src="https://cdn-icons-png.flaticon.com/512/2830/2830305.png" alt="Pickup">
+            </div>
+            <h3>PICKUP / DELIVER</h3>
+            <p>You choose whether to pick up your meals in our very own brick and mortar location or even choose a delivery method in case you are busy. We never want you to miss out!</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-icon">
+                <img src="https://cdn-icons-png.flaticon.com/512/4145/4145610.png" alt="Eat">
+            </div>
+            <h3>HEAT IT & EAT IT</h3>
+            <p>Our meal containers are both microwavable and oven sustainable. In just minutes you will be enjoying restaurant quality meals from the comfort of your own home.</p>
+        </div>
+    </div>
+</section>
+
+<a href="#" class="scroll-top">
+    <i class="fas fa-chevron-up"></i>
+</a>
+
+<section class="online-menu-section">
+    <h2>Online Menu</h2>
+    <p class="subtitle">Not interested in a plan? Shop our online menu and pick as many or few meals as you need.</p>
+
+    <div class="menu-grid">
+        <div class="meal-card">
+            <div class="meal-img">
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400" alt="Shrimp">
+            </div>
+            <div class="meal-info">
+                <h4>(GL) Blackened Shrimp over Zucchini Noodles</h4>
+                <p>Served with House Broccoli and Lemon</p>
+                <div class="calories">200 Calories</div>
+            </div>
+        </div>
+
+        <div class="meal-card">
+            <div class="meal-img">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400" alt="Burger">
+            </div>
+            <div class="meal-info">
+                <h4>(GL) Hickory Burger with Green Beans</h4>
+                <p>Served over Brown Rice with Salsa Escabeche</p>
+                <div class="calories">480 Calories</div>
+            </div>
+        </div>
+
+        <div class="meal-card">
+            <div class="meal-img">
+                <div class="premium-tag">Premium</div>
+                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400" alt="Bowl">
+            </div>
+            <div class="meal-info">
+                <h4>(GL) Organic Chicken Shawarma Bowl</h4>
+                <p>Chicken Shawarma over yellow rice with tomato and cucumber salad</p>
+                <div class="calories">470 Calories</div>
+            </div>
+        </div>
+
+        <div class="meal-card">
+            <div class="meal-img">
+                <div class="premium-tag">Premium</div>
+                <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400" alt="Smoked Chicken">
+            </div>
+            <div class="meal-info">
+                <h4>(GL) Smoked Pulled Chicken with House Broccoli</h4>
+                <p>Served Over Brown Rice with Side of BBQ Sauce</p>
+                <div class="calories">470 Calories</div>
+            </div>
+        </div>
+
+        <div class="meal-card">
+            <div class="meal-img">
+                <div class="premium-tag">Premium</div><img src="https://iambaker.net/wp-content/uploads/2025/01/Berry-Bliss-Smoothie-.jpg" alt="Smoothie">
+            </div>
+            <div class="meal-info">
+                <h4>(Smoothie) Blueberry Bliss Smoothie</h4>
+                <p>Ready to blend: Blueberry, Banana, Oats, Spinach, Cinnamon, Almond</p>
+                <div class="calories">480 Calories</div>
+            </div>
+        </div>
+
+        <div class="meal-card">
+            <div class="meal-img">
+                <div class="premium-tag">Premium</div>
+                <img src="https://images.unsplash.com/photo-1610970881699-44a5587cabec?w=400" alt="Smoothie">
+            </div>
+            <div class="meal-info">
+                <h4>(Smoothie) Boost Smoothie</h4>
+                <p>Ginger, Banana, Pineapple, Metagenics Ultra Potent - C</p>
+                <div class="calories">300 Calories</div>
+            </div>
+        </div>
+    </div>
+
+    </div> 
+
+    <div class="view-menu-container">
+        <a href="#" class="view-all-btn">View Entire Menu</a>
+    </div>
+</section>
+
+<section class="plans-section">
+    <h2>Plans for Everyone</h2>
+    <p class="subtitle">
+        Consistency in your diet starts with a plan. Choose from 2, 3, or 4 meals per day for 5, 6, or 7 days. 
+        Plans are subscription based but can be changed at any time to meet your needs.
+    </p>
+
+    <div class="plans-grid">
+        <div class="plan-card">
+            <div>
+                <p class="plan-name">The Lifestyle Plan</p>
+                <p class="as-low-as">as low as</p>
+                <p class="price">$9.76 per meal</p>
+            </div>
+            <a href="#" class="choose-btn">CHOOSE</a>
+        </div>
+
+        <div class="plan-card">
+            <div>
+                <p class="plan-name">The Low Carb Plan</p>
+                <p class="as-low-as">as low as</p>
+                <p class="price">$11.19 per meal</p>
+            </div>
+            <a href="#" class="choose-btn">CHOOSE</a>
+        </div>
+
+        <div class="plan-card">
+            <div>
+                <p class="plan-name">The Pescatarian Plan</p>
+                <p class="as-low-as">as low as</p>
+                <p class="price">$11.19 per meal</p>
+            </div>
+            <a href="#" class="choose-btn">CHOOSE</a>
+        </div>
+
+        <div class="plan-card">
+            <div>
+                <p class="plan-name">The Vegan Plan</p>
+                <p class="as-low-as">as low as</p>
+                <p class="price">$11.19 per meal</p>
+            </div>
+            <a href="#" class="choose-btn">CHOOSE</a>
+        </div>
+
+        <div class="plan-card">
+            <div>
+                <p class="plan-name">The Vegetarian Plan</p>
+                <p class="as-low-as">as low as</p>
+                <p class="price">$11.19 per meal</p>
+            </div>
+            <a href="#" class="choose-btn">CHOOSE</a>
+        </div>
+    </div>
+</section>
+
+<section class="testimonials-section">
+    <h2>What people are saying</h2>
+
+    <div class="testimonial-container">
+        <a href="#" class="nav-arrow arrow-left">&#10094;</a>
+
+        <div class="testimonial-content">
+            <p class="testimonial-text">
+                Love this place! They do a terrific job putting together creative and healthy menus. I've tried several meal delivery services, but this is my favorite by far. Super convenient too - highly recommend.
+            </p>
+            <p class="testimonial-author">~Rhett Majoria</p>
+        </div>
+
+        <a href="#" class="nav-arrow arrow-right">&#10095;</a>
+    </div>
+</section>
+
+<section class="mission-section">
+    <div class="mission-text-content">
+        <h2>Our mission is to make clean eating delicious and convenient for everyone.</h2>
+        
+        <p>
+            Our mission is to make clean eating simple and convenient. You should 
+            never have to sacrifice quality, flavor or nutrition when it comes to your, 
+            which is why we offer the highest quality ingredients in our meals. Every 
+            meal we prepare is created with passion and care by our incredible chef and 
+            culinary team. We are more passionate than ever that we can truly change 
+            people's lives with clean eating!
+        </p>
+
+        <a href="#" class="learn-more-btn">LEARN MORE</a>
+    </div>
+
+    <div class="mission-image-container">
+        <img src="https://www.jedco.org/wp-content/uploads/2020/07/Clean-Creations-Meal-Delivery-New-Orleans-696x1044-1.jpg">
+    </div>
+</section>
+
+<section class="promo-section">
+    <div class="promo-container">
+        <div class="promo-image">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=1000&auto=format&fit=crop" alt="Healthy Meal">
+        </div>
+
+        <div class="promo-content">
+            <h2>Get Started With a Healthier You</h2>
+            <p>
+                The convenience of a well prepared, healthy, flavorful meal with no 
+                shopping, preparing, or clean up is a total game changer for your lifestyle!
+            </p>
+            <a href="#" class="signup-btn">SIGN UP NOW</a>
+        </div>
+    </div>
+</section>
+
+<footer class="footer-section">
+    <div class="footer-container">
+        
+        <div class="footer-col">
+            <h2>Clean Creations</h2>
+            <p>504-309-5427</p>
+            <p>customerservice@cleancreations.com</p>
+            
+            <div class="footer-buttons">
+                <a href="#" class="footer-btn">Sign Up for our Newsletter</a>
+                <a href="#" class="footer-btn">Sign Up for our Newsletter</a>
+                <a href="#" class="footer-btn">Invite a friend</a>
+            </div>
+
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h3>Clean Creations</h3>
+            <ul class="footer-links">
+                <li><a href="#">Current Menu</a></li>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">F.A.Q.</a></li>
+                <li><a href="#">Pickup Locations</a></li>
+                <li><a href="#">Grab & Go</a></li>
+                <li><a href="#">Blog</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h3>Meal Ordering</h3>
+            <ul class="footer-links">
+                <li><a href="#">Subscription Meal Selection</a></li>
+                <li><a href="#">À la Carte</a></li>
+                <li><a href="#">Proteins by the Pound</a></li>
+                <li><a href="#">Extras</a></li>
+                <li><a href="#">Gift Card</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="copyright-bar">
+        &copy; 2026 Clean Creations. All Rights Reserved.
+    </div>
+</footer>
+
+</body>
+</html>

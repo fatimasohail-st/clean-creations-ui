@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clean Creations Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            /* Screenshot se liye gaye exact colors */
+            --bg-color-main: #fbfbf2; /* Very soft beige background */
+            --input-bg-color: #f1f4f6; /* Form input placeholder color approximation, for actual background it's a touch lighter */
+            --button-color: #b3c9b3; /* Soft sage green button, slightly more desaturated as seen in photo */
+            --text-main: #3d3d3d; /* Soft dark grey for headings */
+            --text-sub: #8c8c8c; /* Lighter grey for subtitle and links */
+            --back-link-color: #6a6a6a; /* Color for "Back to Homepage" */
+            
+            /* Rounded Corner Definition */
+            --border-radius-main: 15px; /* Noticeably more rounded corners as requested */
+        }
+
+        body, html {
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            font-family: Arial, Helvetica, sans-serif; /* Cleaner font selection */
+            background-color: #fff;
+        }
+
+        .main-wrapper {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Left Side: Image Section */
+        .image-side {
+            flex: 1.1; 
+            background: url('https://images.unsplash.com/photo-1551248429-40975aa4de74?q=80&w=1000') no-repeat center center;
+            background-size: cover;
+        }
+
+        /* Right Side: Form Section with new background color and padding */
+        .form-side {
+            flex: 0.9;
+            background: var(--bg-color-main);
+            display: flex;
+            align-items: center; /* Vertical alignment */
+            justify-content: center; /* Horizontal alignment */
+            position: relative;
+            padding: 0 80px; /* Increased side padding to match screenshot form width relative to screen */
+        }
+
+        .back-link {
+            position: absolute;
+            top: 25px; /* Reduced top margin to match screenshot placement */
+            right: 50px; /* Aligned further right */
+            text-decoration: none;
+            color: var(--back-link-color);
+            font-size: 13px; /* Slightly smaller to match */
+            font-weight: 400; /* Regular weight */
+        }
+
+        /* Form Container - Width adjusted to be slimmer like the screenshot */
+        .login-box {
+            width: 100%;
+            max-width: 440px; /* Slightly narrower form box */
+            margin-top: 60px; /* Added top margin to shift form down */
+        }
+
+        h2 {
+            font-size: 27px; /* Fine-tuned size */
+            color: var(--text-main);
+            margin-bottom: 7px; /* Precise bottom margin */
+            font-weight: 500; /* Slightly more weight than original */
+        }
+
+        .subtitle {
+            font-size: 13.5px;
+            color: var(--text-sub);
+            line-height: 1.5; /* Line-height adjusted for readability */
+            margin-bottom: 45px; /* Increased margin below subtitle to push fields down */
+            width: 90%; /* Constrain width slightly like screenshot */
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px; /* Precise margin to label-input spacing */
+            display: block;
+        }
+
+        /* Rounded Inputs with specific coloring */
+        .form-control {
+            background-color: #f7f7f7 !important; /* Lighter background for inputs */
+            border: none !important;
+            height: 50px; /* Height fine-tuned */
+            border-radius: var(--border-radius-main) !important; /* Apply main rounded definition */
+            margin-bottom: 25px; /* Increased field-to-field margin */
+            font-size: 14px;
+            padding-left: 18px; /* Padding inside input */
+            transition: all 0.2s;
+        }
+
+        .form-control::placeholder {
+            color: #ccd2d8;
+        }
+
+        /* Refined Links Row */
+        .options-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: -15px; /* Adjusted margin to push links closer to above input */
+            margin-bottom: 40px; /* Margin before button */
+            padding: 0 5px; /* Slight horizontal padding for links */
+        }
+
+        .options-row a {
+            font-size: 12px; /* Smaller font for links */
+            color: var(--text-sub);
+            text-decoration: underline;
+        }
+
+        /* Soft Rounded Green Button */
+        .btn-green {
+            background-color: #8BC34A;
+            color: white;
+            border: none;
+            width: 100%;
+            height: 50px; /* Match input height */
+            border-radius: var(--border-radius-main); /* Apply same rounded definition as inputs */
+            font-weight: bold;
+            font-size: 16px; /* Slightly larger button font */
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .btn-green:hover {
+            opacity: 0.95;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .image-side { display: none; }
+            .form-side { flex: 1; padding: 20px 40px; }
+            .login-box { max-width: 100%; }
+        }
+    
+    </style>
+</head>
+<body>
+
+<div class="main-wrapper">
+    <div class="image-side"></div>
+
+    <div class="form-side">
+        <a href="#" class="back-link">← Back to Homepage</a>
+        
+        <div class="login-box">
+            <h2>Login to Clean Creations</h2>
+            <p class="subtitle">To access your account please login with your email address and password.</p>
+
+            <form>
+                <div class="field-group">
+                    <label>Your email</label>
+                    <input type="email" class="form-control" placeholder="Your registered email">
+                </div>
+
+                <div class="field-group">
+                    <label>Password</label>
+                    <input type="password" class="form-control" placeholder="Enter your password">
+                </div>
+
+                <div class="options-row">
+                    <a href="#">Dont have an account?</a>
+                    <a href="#">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn-green">Login</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
